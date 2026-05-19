@@ -1,0 +1,410 @@
+@import "tailwindcss";
+
+/**
+ * Qudra Labs design system, post-impeccable / frontend-design / Vercel rebuild.
+ *
+ * Direction: editorial capability brief. The site reads like a high-end
+ * engineering firm's case dossier, magazine pacing on a Linear-style
+ * surface ladder, with terracotta as the single committed accent.
+ *
+ * Color authored in OKLCH for perceptual uniformity. Tailwind v4 emits
+ * hex automatically for browser delivery.
+ *
+ * Typography: single-family commitment to Bricolage Grotesque (variable
+ * width + weight). JetBrains Mono for taxonomy / data / IDs only.
+ * Inter, Geist, Instrument Serif, and IBM Plex are all on the impeccable
+ * reflex-reject list and explicitly avoided.
+ *
+ * Display weight is LIGHT (350-400), not bold. Borrowed from Stripe's
+ * insight that confidence reads stronger at lower weight than at heavy.
+ */
+
+@theme {
+  /* Surface ladder, 5 steps from canvas up. Hue 35 (warm earth), low chroma. */
+  --color-canvas: oklch(11% 0.004 35);
+  --color-surface-1: oklch(14% 0.005 35);
+  --color-surface-2: oklch(17% 0.006 35);
+  --color-surface-3: oklch(21% 0.008 35);
+  --color-surface-4: oklch(25% 0.009 35);
+  --color-hairline: oklch(28% 0.008 35);
+  --color-hairline-strong: oklch(36% 0.01 35);
+
+  /* Ink scale, warm-tinted. Use these named tokens on text, not arbitrary
+     opacity slashes (text-foreground/40 etc.) — keep the scale legible. */
+  --color-ink: oklch(96% 0.005 70);
+  --color-ink-strong: oklch(88% 0.006 65);
+  --color-ink-muted: oklch(74% 0.008 60);
+  --color-ink-subtle: oklch(56% 0.008 55);
+  --color-ink-tertiary: oklch(40% 0.008 50);
+  --color-ink-faint: oklch(32% 0.008 45);
+
+  /* Accent. Terracotta (hue 35), the brand voltage. */
+  --color-accent: oklch(64% 0.16 35);
+  --color-accent-strong: oklch(58% 0.18 32);
+  --color-accent-deep: oklch(45% 0.14 32);
+  --color-accent-soft: oklch(34% 0.08 35);
+
+  /* Type stack. Manrope as the single committed sans, JetBrains Mono
+     for taxonomy / data / IDs. */
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Modular type scale, 1.333 ratio (perfect fourth). Promoted two
+     intermediate steps from previously-inline clamps so component code
+     stops authoring its own type sizes. */
+  --text-display-xl: clamp(3.25rem, 8vw + 0.5rem, 8rem);
+  --text-display-lg: clamp(2.75rem, 5.5vw + 0.5rem, 5.5rem);
+  --text-display-md: clamp(2.25rem, 3.8vw + 0.5rem, 3.75rem);
+  --text-display-sm: clamp(1.625rem, 2.6vw + 0.5rem, 2.5rem);
+  --text-headline-lg: clamp(1.5rem, 2.6vw + 0.25rem, 2.5rem);
+  --text-headline-md: clamp(1.375rem, 2.2vw + 0.25rem, 2.25rem);
+  --text-headline-sm: clamp(1.125rem, 1.4vw + 0.5rem, 1.5rem);
+
+  /* Easings, exponential family per impeccable. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Spatial rhythm, fluid. Tightened across the board so the editorial
+     register stays present without the wall-of-air feel. */
+  --space-section: clamp(3rem, 6vw, 6.5rem);
+  --space-section-tight: clamp(2rem, 3.5vw, 3.5rem);
+  --space-section-loose: clamp(4.5rem, 9vw, 9rem);
+  --space-page-top: clamp(2.5rem, 4vw, 4.5rem);
+  --space-page-bottom: clamp(2.5rem, 4vw, 4.5rem);
+
+  /* View Transition timings. */
+  --duration-exit: 180ms;
+  --duration-enter: 240ms;
+  --duration-move: 480ms;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --muted: var(--color-ink-subtle);
+  --border: var(--color-hairline);
+  --accent: var(--color-accent);
+  color-scheme: dark;
+}
+
+/* Light theme override. Redeclares the entire surface ladder, ink
+   scale, and hairline-strong so sections tinted with surface-1/2 don't
+   render as a black band on cream paper. */
+[data-theme="light"] {
+  --background: oklch(97% 0.005 75);
+  --foreground: oklch(18% 0.006 50);
+  --muted: oklch(42% 0.008 50);
+  --border: oklch(86% 0.008 60);
+  --accent: oklch(50% 0.18 32);
+
+  --color-canvas: oklch(97% 0.005 75);
+  --color-surface-1: oklch(94% 0.006 70);
+  --color-surface-2: oklch(91% 0.008 68);
+  --color-surface-3: oklch(87% 0.009 65);
+  --color-surface-4: oklch(83% 0.01 62);
+  --color-hairline: oklch(86% 0.008 60);
+  --color-hairline-strong: oklch(70% 0.008 55);
+
+  --color-ink: oklch(18% 0.006 50);
+  --color-ink-strong: oklch(28% 0.006 50);
+  --color-ink-muted: oklch(42% 0.008 50);
+  --color-ink-subtle: oklch(54% 0.008 55);
+  --color-ink-tertiary: oklch(66% 0.008 60);
+  --color-ink-faint: oklch(76% 0.006 65);
+
+  --color-accent: oklch(50% 0.18 32);
+  --color-accent-strong: oklch(45% 0.2 30);
+  --color-accent-deep: oklch(38% 0.16 30);
+  --color-accent-soft: oklch(85% 0.06 38);
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border-default: var(--border);
+  --color-accent-default: var(--accent);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  font-feature-settings: "ss01", "cv11", "ss02";
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Manrope at 450 reads as confident-not-thin in both themes. */
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  transition:
+    background-color 400ms var(--ease-out-quart),
+    color 400ms var(--ease-out-quart);
+}
+
+[data-theme="light"] body {
+  font-weight: 460;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* Display headlines, Manrope SemiBold. Tight tracking, near-1.0
+   line-height for stacked clamp-display headlines. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.font-display-tight {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "ss03", "cv01", "zero";
+  font-variation-settings: normal;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow-accent {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline divider, low-noise hierarchy. */
+.hairline {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Soft grain overlay for atmospheric surfaces. Applied selectively. */
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* Custom scrollbar. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ============================================================
+   View Transition recipes (per @vercel/react-view-transitions).
+   Wrapped in @layer base so Tailwind v4 keeps them in the bundle
+   (top-level rules referencing pseudo-elements with arguments get
+   tree-shaken by the v4 compiler in some configurations).
+
+   View transition timing tokens, declared inline since @theme
+   skips non-Tailwind-prefixed tokens.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --vt-duration-exit: 180ms;
+    --vt-duration-enter: 240ms;
+    --vt-duration-move: 480ms;
+  }
+
+  @keyframes vt-fade {
+    from { filter: blur(3px); opacity: 0; }
+    to { filter: blur(0); opacity: 1; }
+  }
+
+  @keyframes vt-slide {
+    from { translate: var(--slide-offset); }
+    to { translate: 0; }
+  }
+
+  @keyframes vt-slide-y {
+    from { transform: translateY(var(--slide-y-offset, 12px)); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes vt-via-blur {
+    30% { filter: blur(2px); }
+  }
+
+  ::view-transition-old(.fade-out) {
+    animation: var(--vt-duration-exit) ease-in vt-fade reverse;
+  }
+  ::view-transition-new(.fade-in) {
+    animation: var(--vt-duration-enter) ease-out var(--vt-duration-exit) both vt-fade;
+  }
+
+  ::view-transition-old(.nav-forward) {
+    --slide-offset: -60px;
+    animation:
+      var(--vt-duration-exit) ease-in both vt-fade reverse,
+      var(--vt-duration-move) cubic-bezier(0.16, 1, 0.3, 1) both vt-slide reverse;
+  }
+  ::view-transition-new(.nav-forward) {
+    --slide-offset: 60px;
+    animation:
+      var(--vt-duration-enter) ease-out var(--vt-duration-exit) both vt-fade,
+      var(--vt-duration-move) cubic-bezier(0.16, 1, 0.3, 1) both vt-slide;
+  }
+
+  ::view-transition-old(.nav-back) {
+    --slide-offset: 60px;
+    animation:
+      var(--vt-duration-exit) ease-in both vt-fade reverse,
+      var(--vt-duration-move) cubic-bezier(0.16, 1, 0.3, 1) both vt-slide reverse;
+  }
+  ::view-transition-new(.nav-back) {
+    --slide-offset: -60px;
+    animation:
+      var(--vt-duration-enter) ease-out var(--vt-duration-exit) both vt-fade,
+      var(--vt-duration-move) cubic-bezier(0.16, 1, 0.3, 1) both vt-slide;
+  }
+
+  ::view-transition-group(.morph) {
+    animation-duration: var(--vt-duration-move);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-image-pair(.morph) {
+    animation-name: vt-via-blur;
+  }
+
+  ::view-transition-group(.text-morph) {
+    animation-duration: var(--vt-duration-move);
+  }
+  ::view-transition-old(.text-morph) {
+    display: none;
+  }
+  ::view-transition-new(.text-morph) {
+    animation: none;
+    object-fit: none;
+    object-position: left top;
+  }
+
+  ::view-transition-group(persistent-nav),
+  ::view-transition-group(persistent-footer) {
+    animation: none;
+    z-index: 100;
+  }
+  ::view-transition-old(persistent-nav) {
+    display: none;
+  }
+  ::view-transition-new(persistent-nav) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+    }
+  }
+
+  /* Form input shared style. Migrated out of styled-jsx in the contact
+     form so the rule lives with the rest of the design system. */
+  .input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 1.0625rem;
+    color: var(--foreground);
+    outline: none;
+    transition: border-color 200ms var(--ease-out-quart);
+    font-family: inherit;
+  }
+  .input:focus,
+  .input:focus-visible {
+    border-bottom-width: 2px;
+    border-bottom-color: var(--accent);
+    padding-bottom: 11px;
+  }
+  .input::placeholder {
+    color: color-mix(in oklab, var(--foreground) 28%, transparent);
+  }
+
+  /* Skip link, hidden until focused. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 200;
+    padding: 0.625rem 1rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transform: translateY(-200%);
+    transition: transform 180ms var(--ease-out-quart);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
